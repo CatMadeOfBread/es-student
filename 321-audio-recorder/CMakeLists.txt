@@ -60,6 +60,7 @@ target_link_libraries(logic
         systime
         profiling
         device
+        m
 )
 
 add_executable(${PROJECT_NAME}

@@ -21,6 +21,9 @@ bool platform_button_read(void);
 // Напряжение на GP26 в вольтах.
 float platform_voltage_read(void);
 
+// Переводит код АЦП, в том числе дробный, в вольты.
+float platform_adc_volts(float code);
+
 // Температура кристалла в градусах Цельсия.
 float platform_temp_read(void);
 

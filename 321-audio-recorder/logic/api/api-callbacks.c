@@ -3,6 +3,7 @@
 
 #include <ctype.h>
 #include <errno.h>
+#include <math.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -475,6 +476,15 @@ static void print_dma_cap(const uint16_t *samples, uint32_t count,
            (unsigned)min, (unsigned)max, mean);
 }
 
+static void start_block(uint32_t count, block_task_callback_t on_block)
+{
+    if (telemetry_task_get_state() == TELEMETRY_STATE_RUN ||
+        !block_task_start(count, on_block))
+    {
+        printf("error: adc busy\r\n");
+    }
+}
+
 static void cmd_dma_cap(const command_t *command)
 {
     uint32_t count;
@@ -491,11 +501,7 @@ static void cmd_dma_cap(const command_t *command)
         return;
     }
 
-    if (telemetry_task_get_state() == TELEMETRY_STATE_RUN ||
-        !block_task_start(count, print_dma_cap))
-    {
-        printf("error: adc busy\r\n");
-    }
+    start_block(count, print_dma_cap);
 }
 
 #define STREAM_BLINK_PERIOD_MS 250
@@ -614,7 +620,103 @@ static void cmd_reset_reason(const command_t *command)
            watchdog_reset ? "watchdog" : "other", (unsigned)restarts);
 }
 
+#define MIC_DEFAULT_WINDOW_MS 100u
+#define MIC_MAX_WINDOW_MS 185u
+
+static void block_stats(const uint16_t *samples, uint32_t count,
+                        float *mean, float *rms, float *peak)
+{
+    uint32_t sum = 0;
+    for (uint32_t i = 0; i < count; i++)
+    {
+        sum += samples[i];
+    }
+    int32_t center = (int32_t)(sum / count);
+
+    uint64_t squares = 0;
+    uint32_t largest = 0;
+    for (uint32_t i = 0; i < count; i++)
+    {
+        int32_t deviation = (int32_t)samples[i] - center;
+        uint32_t magnitude = (uint32_t)(deviation < 0 ? -deviation : deviation);
+        squares += (uint64_t)(deviation * deviation);
+        if (magnitude > largest)
+        {
+            largest = magnitude;
+        }
+    }
+
+    *mean = (float)sum / count;
+    *rms = sqrtf((float)squares / count);
+    *peak = (float)largest;
+}
+
+static void print_mic_bias(const uint16_t *samples, uint32_t count,
+                           uint32_t time_us)
+{
+    (void)time_us;
+    float mean, rms, peak;
+    block_stats(samples, count, &mean, &rms, &peak);
+
+    printf("mic: bias %.3f V\r\n", platform_adc_volts(mean));
+}
+
+static void print_mic_level(const uint16_t *samples, uint32_t count,
+                            uint32_t time_us)
+{
+    (void)time_us;
+    float mean, rms, peak;
+    block_stats(samples, count, &mean, &rms, &peak);
+
+    // Округляем, чтобы 8158 отсчётов отображались как окно 185 мс.
+    uint32_t window_ms =
+        (count * 1000u + PLATFORM_SAMPLE_RATE_HZ / 2u) / PLATFORM_SAMPLE_RATE_HZ;
+
+    printf("mic: level %.1f mV rms, peak %.1f mV, %u ms\r\n",
+           1000.0f * platform_adc_volts(rms),
+           1000.0f * platform_adc_volts(peak),
+           (unsigned)window_ms);
+}
+
+static void cmd_mic_bias(const command_t *command)
+{
+    (void)command;
+    start_block(PLATFORM_SAMPLE_RATE_HZ * MIC_DEFAULT_WINDOW_MS / 1000u,
+                print_mic_bias);
+}
+
+static void cmd_mic_level(const command_t *command)
+{
+    uint32_t window_ms = MIC_DEFAULT_WINDOW_MS;
+
+    if (command->argc > 1 ||
+        (command->argc == 1 && !parse_u32(command->argv[0], &window_ms)))
+    {
+        printf("error: usage mic_level [<ms>]\r\n");
+        return;
+    }
+
+    uint64_t count = (uint64_t)window_ms * PLATFORM_SAMPLE_RATE_HZ / 1000u;
+    if (window_ms > MIC_MAX_WINDOW_MS || count == 0 || count > PLATFORM_BLOCK_MAX)
+    {
+        printf("error: ms must be 1..185\r\n");
+        return;
+    }
+
+    start_block((uint32_t)count, print_mic_level);
+}
+
 const api_command_t api_commands[] = {
+    {
+        "mic_bias",
+        "measure microphone DC bias",
+        cmd_mic_bias,
+    },
+    {
+        "mic_level",
+        "measure microphone level: mic_level [<ms>]",
+        cmd_mic_level,
+    },
     {
         "wdt_enable",
         "enable watchdog: wdt_enable <timeout_ms>",
