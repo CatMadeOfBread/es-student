@@ -523,6 +523,10 @@ static void cmd_block(const command_t *cmd)
 #define SCOPE_TEXT_MAX 4u
 
 static uint32_t scope_baud;
+static uint64_t scope_ready_us;
+static bool scope_pending;
+static uint8_t scope_tx[SCOPE_TEXT_MAX];
+static size_t scope_tx_count;
 static const uint16_t *scope_samples;
 static uint32_t scope_count;
 static bool scope_uart_done;
@@ -596,15 +600,28 @@ static void cmd_scope(const command_t *cmd)
     scope_uart_done = false;
     scope_rx_count = 0;
     scope_errors = 0;
+    scope_tx_count = strlen(cmd->argv[1]);
+    memcpy(scope_tx, cmd->argv[1], scope_tx_count);
+    scope_ready_us = systime_us() + 2000u;
+    scope_pending = true;
+    scope_active = true;
+}
+
+void api_scope_handle(void)
+{
+    if (!scope_pending || systime_us() < scope_ready_us)
+        return;
+
+    scope_pending = false;
     if (!block_task_start(PLATFORM_BLOCK_MAX, on_scope_capture)) {
         scope_baud_set(SCOPE_BAUD_MAX);
+        scope_active = false;
         printf("error: adc busy\r\n");
         return;
     }
 
-    scope_active = true;
     if (!uart_task_start(PLATFORM_UART0, PLATFORM_UART1,
-                         (const uint8_t *)cmd->argv[1], strlen(cmd->argv[1]), on_scope_rx)) {
+                         scope_tx, scope_tx_count, on_scope_rx)) {
         scope_uart_done = true;
         printf("error: uart is busy\r\n");
     }

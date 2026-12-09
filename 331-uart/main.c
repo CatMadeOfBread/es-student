@@ -77,6 +77,7 @@ int main(void)
         profiling_stop(STOPWATCH_EDGE);
 
         profiling_start(STOPWATCH_UART);
+        api_scope_handle();
         uart_task_handle();
         profiling_stop(STOPWATCH_UART);
 
