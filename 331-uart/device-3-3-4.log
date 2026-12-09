@@ -1,0 +1,64 @@
+задание: 3.3.4
+проект: 331-uart
+устройство: 2e8a:000a
+серийный номер: 5303284748B2449C
+порт: /dev/ttyACM0
+начало: 2026-12-09T23:10:22
+   0.000 --> 
+   0.502 --> help
+   0.503 <-- help
+   0.503 <-- help             list of commands
+   0.503 <-- block            64 bytes from UART1 to UART0: block irq|poll
+   0.503 <-- link             text between UART0 and UART1: link <text>
+   0.503 <-- baud_shift       shift UART1 speed: baud_shift <percent>
+   0.504 <-- text             send 32 characters from UART1 to UART0
+   0.504 <-- parity           set parity of both UARTs: parity <rx> <tx>
+   0.504 <-- loop             UART0 loopback: loop internal|pins
+   0.504 <-- echo             text through UART0 and back: echo <text>
+   0.504 <-- edge             rise and fall of the RC line: edge pp|od
+   0.504 <-- info             device passport
+   0.504 <-- uptime           time since reset
+   0.504 <-- led_enable       turn led on
+   0.504 <-- led_disable      turn led off
+   0.504 <-- led_blink        blink led
+   0.504 <-- led_period       set blink period: led_period <period_ms>
+   0.554 <-- button           button state and press count
+   0.554 <-- pi_start         start pi calculation: pi_start [<terms>]
+   0.554 <-- pi               pi calculation result or state
+   0.554 <-- profiling        profiling results
+   0.554 <-- profiling_reset  reset profiling results
+   1.508 --> info
+   1.558 <-- info
+   1.558 <-- name: es-uart
+   1.558 <-- version: 1.0.0
+   1.558 <-- project: 331-uart
+   1.558 <-- repo: https://github.com/CatMadeOfBread/es-student
+   1.558 <-- board: pico
+   1.558 <-- serial: 5303284748B2449C
+   1.558 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.558 <-- pico-sdk: 2.3.0
+   2.511 --> loop pins
+   2.561 <-- loop pins
+   2.561 <-- loop: pins
+   3.013 --> parity none none
+   3.063 <-- parity none none
+   3.063 <-- parity: uart0 none, uart1 none
+   3.515 --> baud_shift 0
+   3.565 <-- baud_shift 0
+   3.565 <-- baud_shift: uart1 115207 baud
+   4.017 --> block irq
+   4.067 <-- block irq
+   4.067 <-- block irq: 64/64 match, err: none
+   4.519 --> block poll
+   4.569 <-- block poll
+   4.569 <-- block poll: 32/64 match, err: OE
+   5.020 --> block irq
+   5.071 <-- block irq
+   5.071 <-- block irq: 64/64 match, err: none
+   5.523 --> block poll
+   5.573 <-- block poll
+   5.573 <-- block poll: 32/64 match, err: OE
+   6.025 --> block xx
+   6.075 <-- block xx
+   6.075 <-- error: usage block irq|poll
+итог: отправлено кадров 11, принято строк 46
