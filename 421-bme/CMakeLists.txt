@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.15)
+set(PICO_BOARD pico)
+include(pico_sdk_import.cmake)
+project(421_bme C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+add_compile_definitions(PICO_STDIO_USB_STDOUT_TIMEOUT_US=10000)
+add_subdirectory(../libs/stdio-text-protocol stdio-text-protocol)
+add_subdirectory(../libs/bme280-driver bme280-driver)
+
+add_library(platform STATIC platform/platform.c)
+target_include_directories(platform PUBLIC .)
+target_link_libraries(platform PRIVATE pico_stdlib hardware_i2c)
+
+add_library(logic STATIC logic/api/api.c logic/api/api-callbacks.c)
+target_include_directories(logic PUBLIC logic)
+target_link_libraries(logic PUBLIC stdio_text_protocol PRIVATE platform bme280_driver)
+
+add_executable(421_bme main.c)
+target_link_libraries(421_bme PRIVATE logic platform pico_stdlib)
+pico_enable_stdio_usb(421_bme 1)
+pico_enable_stdio_uart(421_bme 0)
+pico_add_extra_outputs(421_bme)
