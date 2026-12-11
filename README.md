@@ -66,3 +66,9 @@
 [![3.3.4 Приём блока](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-3-3-4.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-3-3-4.yml)
 
 [![3.3.5 Осциллограмма линии UART](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-3-3-5.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-3-3-5.yml)
+
+[![4.1.1](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-1.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-1.yml)
+[![4.1.2](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-2.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-2.yml)
+[![4.1.3](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-3.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-3.yml)
+[![4.1.4](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-4.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-4.yml)
+[![4.1.5](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-5.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-1-5.yml)
