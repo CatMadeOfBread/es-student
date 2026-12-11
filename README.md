@@ -77,3 +77,8 @@
 [![4.2.2](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-2-2.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-2-2.yml)
 [![4.2.3](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-2-3.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-2-3.yml)
 [![4.2.4](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-2-4.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-2-4.yml)
+
+[![4.3.1 Подключение ILI9341](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-1.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-1.yml)
+[![4.3.2 Драйвер ILI9341](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-2.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-2.yml)
+[![4.3.3 Геометрия](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-3.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-3.yml)
+[![4.3.4 Текст](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-4.yml/badge.svg)](https://github.com/CatMadeOfBread/es-student/actions/workflows/check-4-3-4.yml)
