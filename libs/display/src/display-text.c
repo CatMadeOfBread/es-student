@@ -6,6 +6,7 @@
 
 #include "ascii-font.inc"
 #include "cyrillic-font.inc"
+#include "symbol-font.inc"
 
 static const uint8_t *next_glyph(const unsigned char **text)
 {
@@ -15,6 +16,12 @@ static const uint8_t *next_glyph(const unsigned char **text)
     {
         *text = cursor + 1;
         return ascii_rows[first - ' '];
+    }
+
+    if (first == 0xC2 && cursor[1] == 0xB0)
+    {
+        *text = cursor + 2;
+        return degree_rows;
     }
 
     if (first != 0xD0 && first != 0xD1)
